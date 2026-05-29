@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deus — A Presença que Tudo Sustenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dim: #8a6d2f;
+    --deep: #0a0a0f;
+    --dark: #12111a;
+    --mid: #1e1c2e;
+    --surface: #252340;
+    --text: #f0ead6;
+    --text-muted: #b0a880;
+    --glow: rgba(201,168,76,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* Starfield */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(50,40,100,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(30,20,60,0.4) 0%, transparent 50%);
+  }
+
+  .stars::before, .stars::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 85% 45%, rgba(201,168,76,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 90% 15%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 90%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 48% 33%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 95%, rgba(255,255,255,0.4) 0%, transparent 100%);
+  }
+
+  .stars::after {
+    background-image:
+      radial-gradient(1px 1px at 33% 22%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 66% 55%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 12% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 50% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 35%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 7% 62%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 43% 78%, rgba(201,168,76,0.3) 0%, transparent 100%);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.6; }
+    to { opacity: 1; }
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.9), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+  }
+
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 0.9;
+    color: var(--gold-light);
+    text-shadow: 0 0 80px rgba(201,168,76,0.4), 0 0 160px rgba(201,168,76,0.2);
+    opacity: 0;
+    animation: fadeUp 1.4s ease 0.5s forwards;
+    margin-bottom: 2rem;
+  }
+
+  .hero-subtitle {
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 1.4s ease 0.8s forwards;
+    margin-bottom: 3rem;
+  }
+
+  .scroll-hint {
+    opacity: 0;
+    animation: fadeUp 1.4s ease 1.2s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Divider */
+  .divider {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+  }
+
+  .divider-symbol {
+    font-size: 1.5rem;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* Sections */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--gold-light);
+    line-height: 1.3;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-body {
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    line-height: 2;
+    color: var(--text-muted);
+    max-width: 720px;
+  }
+
+  .section-body p + p { margin-top: 1.5rem; }
+
+  /* Verse block */
+  .verse {
+    border-left: 2px solid var(--gold-dim);
+    padding: 1.5rem 2.5rem;
+    margin: 3rem 0;
+    background: rgba(201,168,76,0.04);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .verse p {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.9;
+  }
+
+  .verse cite {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    font-style: normal;
+    color: var(--gold-dim);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em;
+  }
+
+  /* Attributes grid */
+  .attributes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .attr-card {
+    background: var(--mid);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .attr-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+  }
+
+  .attr-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: sepia(1) saturate(2) hue-rotate(5deg);
+  }
+
+  .attr-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .attr-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  /* Names section */
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .name-item {
+    padding: 1.8rem;
+    background: var(--mid);
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .name-item:hover { background: var(--surface); }
+
+  .name-hebrew {
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: block;
+    font-weight: 400;
+  }
+
+  .name-latin {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    display: block;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .name-meaning {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* Full-width quote */
+  .big-quote {
+    background: linear-gradient(135deg, var(--mid) 0%, var(--surface) 100%);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 8rem 2rem;
+    text-align: center;
+  }
+
+  .big-quote blockquote {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .big-quote cite {
+    display: block;
+    margin-top: 2rem;
+    font-style: normal;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    color: var(--gold-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .footer-symbol {
+    font-size: 2.5rem;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  /* Glow orb */
+  .glow-orb {
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .section-inner { padding: 0 0.5rem; }
+    .verse { padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="glow-orb"></div>
+
+<nav>
+  <span class="nav-logo">∞ Deus</span>
+  <ul>
+    <li><a href="#natureza">Natureza</a></li>
+    <li><a href="#nomes">Nomes</a></li>
+    <li><a href="#atributos">Atributos</a></li>
+    <li><a href="#palavra">Palavra</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">No princípio era o Verbo</p>
+  <h1>DEUS</h1>
+  <p class="hero-subtitle">
+    O ser eterno, onipresente e onipotente —<br>
+    fonte de todo amor, sabedoria e vida.
+  </p>
+  <div class="scroll-hint">
+    <span>Explorar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-symbol">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- Natureza de Deus -->
+<section id="natureza">
+  <div class="section-inner">
+    <p class="section-label">I — Natureza</p>
+    <h2 class="section-title">Quem é Deus?</h2>
+    <div class="section-body">
+      <p>
+        Deus é o ser supremo, eterno e incriado — a realidade fundamental que existe por si mesma, antes do tempo, além do espaço, e que sustenta toda a existência. Nas tradições abrahâmicas, ele é o Criador de todas as coisas: céu, terra, vida e consciência brotam de sua vontade.
+      </p>
+      <p>
+        Ele não é uma força impessoal, mas um ser pessoal que se relaciona, fala, ama e age na história humana. É ao mesmo tempo absolutamente transcendente — acima de toda compreensão — e intimamente imanente, presente em cada átomo, em cada batimento de coração.
+      </p>
+      <p>
+        A tradição cristã revela Deus como Trindade: Pai, Filho e Espírito Santo — três pessoas em uma única essência, eternamente em comunhão de amor perfeito.
+      </p>
+
+      <div class="verse">
+        <p>"Eu sou o Alfa e o Ômega, o princípio e o fim, o primeiro e o último."</p>
+        <cite>Apocalipse 22:13</cite>
+      </div>
+
+      <p>
+        Conhecer Deus não é apenas acumular informações sobre ele, mas entrar em um relacionamento vivo — transformador — com aquele que disse "Eu Sou o que Sou" (Êxodo 3:14). A fé, para milhões ao redor do mundo, é a porta dessa descoberta.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="padding-top:2rem;padding-bottom:2rem;">
+  <div class="divider-line"></div>
+  <span class="divider-symbol">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- Nomes de Deus -->
+<section id="nomes">
+  <div class="section-inner">
+    <p class="section-label">II — Nomes</p>
+    <h2 class="section-title">Os nomes de Deus</h2>
+    <p class="section-body">
+      Na Bíblia, cada nome de Deus revela uma faceta de sua natureza. Os hebreus compreendiam que conhecer o nome era conhecer a essência. Deus se revela progressivamente por seus nomes ao longo da história.
+    </p>
+    <div class="names-grid">
+      <div class="name-item">
+        <span class="name-hebrew">יהוה</span>
+        <span class="name-latin">YHWH / Javé</span>
+        <span class="name-meaning">O que é, era e sempre será — o ser eterno</span>
+      </div>
+      <div class="name-item">
+        <span class="name-hebrew">אֱלֹהִים</span>
+        <span class="name-latin">Elohim</span>
+        <span class="name-meaning">O Criador poderoso de todas as coisas</span>
+      </div>
+      <div class="name-item">
+        <span class="name-hebrew">אֵל שַׁדַּי</span>
+        <span class="name-latin">El Shaddai</span>
+        <span class="name-meaning">Deus Todo-Poderoso, suficiente em tudo</span>
+      </div>
+      <div class="name-item">
+        <span class="name-hebrew">יהוה רֹעִי</span>
+        <span class="name-latin">Javé Rói</span>
+        <span class="name-meaning">O Senhor é meu Pastor — cuidado e guia</span>
+      </div>
+      <div class="name-item">
+        <span class="name-hebrew">אֵל עֶלְיוֹן</span>
+        <span class="name-latin">El Elyon</span>
+        <span class="name-meaning">Deus Altíssimo, acima de tudo</span>
+      </div>
+      <div class="name-item">
+        <span class="name-hebrew">אֲדֹנָי</span>
+        <span class="name-latin">Adonai</span>
+        <span class="name-meaning">Senhor e Mestre soberano</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Big Quote -->
+<section class="big-quote">
+  <blockquote>
+    "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."
+  </blockquote>
+  <cite>João 3:16</cite>
+</section>
+
+<!-- Atributos -->
+<section id="atributos">
+  <div class="section-inner">
+    <p class="section-label">III — Atributos</p>
+    <h2 class="section-title">Os atributos divinos</h2>
+    <p class="section-body">
+      A teologia cristã descreve Deus por seus atributos — qualidades eternas que pertencem unicamente a ele. São a linguagem humana tentando tocar o infinito.
+    </p>
+    <div class="attributes">
+      <div class="attr-card">
+        <span class="attr-icon">♾️</span>
+        <p class="attr-title">Onipotência</p>
+        <p class="attr-body">Deus possui poder absoluto. Tudo que é logicamente possível está ao seu alcance. O universo inteiro foi criado pela força de sua palavra.</p>
+      </div>
+      <div class="attr-card">
+        <span class="attr-icon">👁️</span>
+        <p class="attr-title">Onisciência</p>
+        <p class="attr-body">Deus conhece todas as coisas — passado, presente e futuro — incluindo os pensamentos mais íntimos de cada ser humano.</p>
+      </div>
+      <div class="attr-card">
+        <span class="attr-icon">🌌</span>
+        <p class="attr-title">Onipresença</p>
+        <p class="attr-body">Não há lugar no universo onde Deus não esteja. Sua presença permeia cada canto da criação, do infinitamente grande ao infinitamente pequeno.</p>
+      </div>
+      <div class="attr-card">
+        <span class="attr-icon">⚖️</span>
+        <p class="attr-title">Santidade</p>
+        <p class="attr-body">Deus é absolutamente puro, separado do mal e da imperfeição. Sua santidade é o padrão de toda justiça e moralidade.</p>
+      </div>
+      <div class="attr-card">
+        <span class="attr-icon">❤️</span>
+        <p class="attr-title">Amor</p>
+        <p class="attr-body">O amor não é apenas algo que Deus sente — ele é o que Deus é. Todo amor humano é reflexo desse amor original, incondicional e eterno.</p>
+      </div>
+      <div class="attr-card">
+        <span class="attr-icon">🌿</span>
+        <p class="attr-title">Misericórdia</p>
+        <p class="attr-body">A misericórdia de Deus alcança mesmo aqueles que menos merecem. Ela é nova a cada manhã, renovada sem fim ao longo das gerações.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="padding-top:2rem;padding-bottom:2rem;">
+  <div class="divider-line"></div>
+  <span class="divider-symbol">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- Palavra -->
+<section id="palavra">
+  <div class="section-inner">
+    <p class="section-label">IV — Palavra</p>
+    <h2 class="section-title">Deus fala</h2>
+    <div class="section-body">
+      <p>
+        Deus não é silencioso. Através das eras, ele se comunicou com a humanidade — por sonhos, visões, profetas e pela própria criação. O ápice desta comunicação é Jesus Cristo, o Verbo eterno que "se fez carne e habitou entre nós" (João 1:14).
+      </p>
+      <p>
+        A Bíblia é, para os cristãos, a Palavra de Deus inspirada — um mapa para o coração de Deus, um manual para a vida abundante, e uma história de amor que vai da Criação à Redenção.
+      </p>
+
+      <div class="verse">
+        <p>"A tua palavra é lâmpada que ilumina os meus passos e luz que clareia o meu caminho."</p>
+        <cite>Salmos 119:105</cite>
+      </div>
+
+      <div class="verse">
+        <p>"Antes do mundo existir, antes mesmo de completares um mês de vida, eu já te conhecia. Antes de nasceres, já te havia separado para mim."</p>
+        <cite>Jeremias 1:5</cite>
+      </div>
+
+      <p>
+        Oração é a resposta humana à Palavra divina — o diálogo pelo qual a criatura se aproxima do Criador. Seja em templos milenares ou no silêncio de um quarto, Deus ouve.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Final quote -->
+<section class="big-quote">
+  <blockquote>
+    "Ele é antes de tudo, e em Ele tudo subsiste."
+  </blockquote>
+  <cite>Colossenses 1:17</cite>
+</section>
+
+<footer>
+  <span class="footer-symbol">✦</span>
+  <p>Criado com reverência e admiração — para todos os que buscam</p>
+</footer>
+
+</body>
+</html>
